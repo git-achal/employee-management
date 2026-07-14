@@ -14,22 +14,26 @@ import com.zest.employee_management.exception.EmployeeNotFoundException;
 import com.zest.employee_management.repository.EmployeeRepository;
 import com.zest.employee_management.service.EmployeeService;
 
+//Implements actual the business logic for employee management operations.
 @Service
 public class EmployeeServiceImpl implements EmployeeService {
 
 	@Autowired
 	private EmployeeRepository employeeRepository;
 
+	// Add employee
 	@Override
 	public Employee addEmployee(Employee employee) {
 		return employeeRepository.save(employee);
 	}
 
+	// list all employees
 	@Override
 	public List<Employee> getAllEmployees() {
 		return employeeRepository.findAll();
 	}
 
+	// Get employee by ID
 	@Override
 	public Employee getEmployeeById(Long id) {
 
@@ -37,6 +41,7 @@ public class EmployeeServiceImpl implements EmployeeService {
 				.orElseThrow(() -> new EmployeeNotFoundException("Employee not found with id : " + id));
 	}
 
+	// Update employee info
 	@Override
 	public Employee updateEmployee(Long id, Employee employee) {
 
@@ -53,6 +58,7 @@ public class EmployeeServiceImpl implements EmployeeService {
 		return employeeRepository.save(existingEmployee);
 	}
 
+	// Delete employee
 	@Override
 	public void deleteEmployee(Long id) {
 
@@ -62,6 +68,7 @@ public class EmployeeServiceImpl implements EmployeeService {
 		employeeRepository.delete(employee);
 	}
 
+	// Get employee with pagination and sorting
 	@Override
 	public Page<Employee> getEmployees(int page, int size, String sortBy) {
 

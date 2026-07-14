@@ -11,6 +11,7 @@ import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Positive;
 
+// Represents the employee details stored in the database.
 @Entity
 @Table(name = "employees")
 public class Employee {

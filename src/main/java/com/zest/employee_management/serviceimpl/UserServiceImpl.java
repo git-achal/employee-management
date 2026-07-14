@@ -8,47 +8,50 @@ import com.zest.employee_management.dto.LoginRequest;
 import com.zest.employee_management.dto.RegisterRequest;
 import com.zest.employee_management.entity.User;
 import com.zest.employee_management.repository.UserRepository;
-import com.zest.employee_management.util.JwtUtil;
 import com.zest.employee_management.service.UserService;
+import com.zest.employee_management.util.JwtUtil;
 
+// Implements actual business logic for user registration and authentication.
 @Service
 public class UserServiceImpl implements UserService {
 
-    @Autowired
-    private UserRepository userRepository;
+	@Autowired
+	private UserRepository userRepository;
 
-    @Autowired
-    private PasswordEncoder passwordEncoder;
+	@Autowired
+	private PasswordEncoder passwordEncoder;
 
-    @Override
-    public String registerUser(RegisterRequest request) {
+	// Registers a new user.
+	@Override
+	public String registerUser(RegisterRequest request) {
 
-        if (userRepository.existsByEmail(request.getEmail())) {
-            return "User already exists.";
-        }
+		if (userRepository.existsByEmail(request.getEmail())) {
+			return "User already exists.";
+		}
 
-        User user = new User();
-        user.setFullName(request.getFullName());
-        user.setEmail(request.getEmail());
+		User user = new User();
+		user.setFullName(request.getFullName());
+		user.setEmail(request.getEmail());
 
-        // Encrypt password
-        user.setPassword(passwordEncoder.encode(request.getPassword()));
+		// Encrypt password
+		user.setPassword(passwordEncoder.encode(request.getPassword()));
 
-        userRepository.save(user);
+		userRepository.save(user);
 
-        return "User registered successfully.";
-    }
-    @Override
-    public String loginUser(LoginRequest request) {
+		return "User registered successfully.";
+	}
 
-        User user = userRepository.findByEmail(request.getEmail())
-                .orElseThrow(() ->
-                        new RuntimeException("Invalid Email"));
+	// Authenticate a user and returns a JWT token.
+	@Override
+	public String loginUser(LoginRequest request) {
 
-        if (!passwordEncoder.matches(request.getPassword(), user.getPassword())) {
-            throw new RuntimeException("Invalid Password");
-        }
+		User user = userRepository.findByEmail(request.getEmail())
+				.orElseThrow(() -> new RuntimeException("Invalid Email"));
 
-        return JwtUtil.generateToken(user.getEmail());
-    }
+		if (!passwordEncoder.matches(request.getPassword(), user.getPassword())) {
+			throw new RuntimeException("Invalid Password");
+		}
+
+		return JwtUtil.generateToken(user.getEmail());
+	}
 }

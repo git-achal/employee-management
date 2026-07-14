@@ -7,6 +7,7 @@ import org.springframework.stereotype.Repository;
 
 import com.zest.employee_management.entity.User;
 
+// Database operations for the User entity.
 @Repository
 public interface UserRepository extends JpaRepository<User, Long> {
 
